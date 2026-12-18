@@ -80,7 +80,6 @@ export function Projects() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
         {portfolioData.projects.map((project, index) => {
-          const isCompleted = project.status === "Completed";
           return (
             <div
               key={project.id}
@@ -101,12 +100,8 @@ export function Projects() {
                 </button>
 
                 <div className="min-w-0">
-                  <span
-                    className={`font-mono text-[10px] font-bold uppercase ${
-                      isCompleted ? "text-moss" : "text-orange-deep"
-                    }`}
-                  >
-                    {project.status} · {project.year}
+                  <span className="font-mono text-[10px] font-bold uppercase text-orange-deep">
+                    {project.year}
                   </span>
                   <h3 className="font-display text-sm font-bold leading-snug text-ink sm:text-base">
                     <button
@@ -180,7 +175,7 @@ export function Projects() {
                 <div className="flex items-start justify-between gap-4 border-b border-dashed border-ink/40 pb-3">
                   <div>
                     <span className="font-mono text-xs font-bold uppercase text-orange-deep">
-                      {selectedProject.status} · {selectedProject.year}
+                      {selectedProject.year}
                       {selectedProject.subtitle
                         ? ` · ${selectedProject.subtitle}`
                         : ""}
