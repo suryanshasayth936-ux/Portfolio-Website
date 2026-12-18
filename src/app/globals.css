@@ -1,26 +1,331 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --parchment-light: #f0dfc0;
+  --parchment: #e4cc9f;
+  --parchment-mid: #d4b480;
+  --parchment-deep: #be985f;
+  --scrap-bg: #eeddbb;
+  --scrap-border: #7c5b3b;
+  --ink: #2c1b0e;
+  --ink-muted: #553820;
+  --ink-faint: #735032;
+  --charred: #120804;
+  --singed: #3b1d0c;
+  --amber-bright: #f2b84b;
+  --amber: #e5a93c;
+  --orange: #d97724;
+  --orange-deep: #b25210;
+  --wax: #8f2d1b;
+  --moss: #486331;
+}
+
+.night-atlas {
+  --parchment-light: #22293d;
+  --parchment: #181d2c;
+  --parchment-mid: #141824;
+  --parchment-deep: #0e121c;
+  --scrap-bg: #1e2436;
+  --scrap-border: #d4a359;
+  --ink: #f5e9d3;
+  --ink-muted: #d6c4a3;
+  --ink-faint: #b39d78;
+  --charred: #06070b;
+  --singed: #0b0e18;
+  --amber-bright: #f5b041;
+  --amber: #e6b45c;
+  --orange: #e0822d;
+  --orange-deep: #e6b45c;
+  --wax: #b3422c;
+  --moss: #8ab867;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-parchment-light: var(--parchment-light);
+  --color-parchment: var(--parchment);
+  --color-parchment-mid: var(--parchment-mid);
+  --color-parchment-deep: var(--parchment-deep);
+  --color-scrap-bg: var(--scrap-bg);
+  --color-scrap-border: var(--scrap-border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-charred: var(--charred);
+  --color-singed: var(--singed);
+  --color-amber-bright: var(--amber-bright);
+  --color-amber: var(--amber);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-wax: var(--wax);
+  --color-moss: var(--moss);
+  --font-display: "Cinzel", Georgia, serif;
+  --font-antique: "IM Fell English", Georgia, serif;
+  --font-sans: "Lora Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "Courier New", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background-color: #1a110a;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(242, 184, 75, 0.42);
+  color: #120804;
+}
+
+.atlas-transition {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease,
+    opacity 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Dark Weathered Wooden Desk Backdrop (Day Mode) */
+.wood-desk-bg {
+  background-color: #1a110a;
+  background-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0, 0, 0, 0.08) 0%, rgba(10, 5, 2, 0.72) 100%),
+    url("/assets/wood-desk.jpg");
+  background-size: cover, 512px 512px;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Deep Midnight Starry Sky Backdrop (Night Watch Mode) */
+.night-atlas .wood-desk-bg {
+  background-color: #070913;
+  background-image: radial-gradient(ellipse 90% 85% at 50% 45%, #0e1326 0%, #070913 100%);
+  background-size: cover;
+}
+
+/* Tiled Real Paper Fiber Texture */
+.parchment-tile {
+  background-image: url("/assets/parchment-texture.jpg");
+  background-size: 560px 560px;
+  background-repeat: repeat;
+}
+
+/* Subtle Custom Scrollbar for Map Canvas */
+.map-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.map-scroll-container::-webkit-scrollbar-track {
+  background: #140b05;
+}
+
+.night-atlas .map-scroll-container::-webkit-scrollbar-track {
+  background: #070913;
+}
+
+.map-scroll-container::-webkit-scrollbar-thumb {
+  background: #6e4a29;
+  border-radius: 4px;
+}
+
+.map-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #d97724;
+}
+
+/* Thin Warm-Sepia Scrollbar for Popovers & Modals */
+.parchment-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8a623c transparent;
+}
+
+.parchment-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.parchment-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: #8a623c;
+  border-radius: 3px;
+}
+
+.parchment-scroll::-webkit-scrollbar-thumb:hover {
+  background: #d97724;
+}
+
+/* Rough Ribbon & Wax Seal Buttons */
+.wax-seal-btn {
+  background: radial-gradient(circle at 35% 30%, #c84b31 0%, #8f2d1b 65%, #5c1a0e 100%);
+  color: #f6ead4;
+  border: 2px solid #2c1b0e;
+  box-shadow: 0 3px 0 #120804, 0 6px 14px rgba(18, 8, 4, 0.4);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.wax-seal-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 4px 0 #120804, 0 8px 18px rgba(18, 8, 4, 0.48);
+}
+
+.wax-seal-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #120804;
+}
+
+.amber-seal-btn {
+  background: linear-gradient(180deg, #f2b84b 0%, #d97724 100%);
+  color: #24150b;
+  border: 2px solid #2c1b0e;
+  clip-path: polygon(6px 0%, 100% 2%, 98% 96%, 2% 100%, 0% 8%);
+  box-shadow: 0 3px 0 #120804, 0 6px 12px rgba(18, 8, 4, 0.28);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.amber-seal-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.amber-seal-btn:active {
+  transform: translateY(2px);
+}
+
+.ribbon-stamp-btn {
+  background: linear-gradient(180deg, #f3e2bf 0%, #dfc28e 100%);
+  color: #2c1b0e;
+  border-top: 1.5px solid #3a2618;
+  border-bottom: 2px solid #2c1b0e;
+  clip-path: polygon(0% 0%, 100% 0%, 95% 50%, 100% 100%, 0% 100%, 4% 50%);
+  padding-inline: 1.15rem;
+  transition: transform 140ms ease, filter 140ms ease, background 0.5s ease, color 0.5s ease;
+}
+
+.night-atlas .ribbon-stamp-btn {
+  background: linear-gradient(180deg, #27304a 0%, #1c2235 100%);
+  color: #f2e6ce;
+  border-top-color: #d4a359;
+  border-bottom-color: #d4a359;
+}
+
+.ribbon-stamp-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Warm Interactive Amber/Orange Circle */
+@keyframes amberGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 5px rgba(242, 184, 75, 0.24),
+      0 8px 24px rgba(59, 34, 18, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(217, 119, 36, 0.34),
+      0 10px 30px rgba(178, 82, 16, 0.52);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.weathered-sun-circle {
+  background: radial-gradient(circle at 36% 32%, #f6cf73 0%, #f2b84b 42%, #d97724 85%, #a84f12 100%);
+  animation: amberGlow 3.4s ease-in-out infinite;
+}
+
+.night-atlas .weathered-sun-circle {
+  background: radial-gradient(circle at 35% 30%, #ffea9f 0%, #f5b041 48%, #c96f1a 90%, #7d3c09 100%);
+}
+
+/* Flickering Lantern & Magic Light Aura in Starry Night Mode */
+@keyframes lanternFlicker {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+.night-lantern-aura {
+  animation: lanternFlicker 2.4s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, -16px) scale(0.3);
+  }
+}
+
+.mage-sparkle {
+  animation: sparkleFloat 0.85s ease-out forwards;
+}
+
+/* Subtle Living Cartography Ambient Animations */
+@keyframes rippleSway {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+
+.map-ripple-sway {
+  animation: rippleSway 5.5s ease-in-out infinite;
+}
+
+@keyframes skyDrift {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(26px, -4px);
+  }
+}
+
+.map-sky-drift {
+  animation: skyDrift 14s ease-in-out infinite;
+}
+
+@keyframes beaconPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.night-beacon-beam {
+  animation: beaconPulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wax-seal-btn,
+  .amber-seal-btn,
+  .ribbon-stamp-btn,
+  .weathered-sun-circle,
+  .night-lantern-aura,
+  .mage-sparkle,
+  .map-ripple-sway,
+  .map-sky-drift,
+  .night-beacon-beam,
+  .atlas-transition {
+    animation: none;
+    transition: none;
+  }
 }
