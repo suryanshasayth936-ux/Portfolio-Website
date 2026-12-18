@@ -126,6 +126,28 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "vigilcomp-ai",
+      title: "VigilComp AI — Autonomous Compliance & Policy Copilot",
+      subtitle: "Inspired by Comp AI ($34M Series A)",
+      status: "Completed",
+      year: "2026",
+      description:
+        "AI-native SOC 2, ISO 27001, HIPAA, and GDPR readiness platform combining live GitHub repository security scanning with Gemini 4 Hydrogen structured gap audits.",
+      highlights: [
+        "Built real-time GitHub REST API evidence collection verifying LICENSE, SECURITY.md, Dependabot, CI/CD workflows, CODEOWNERS, and secrets hygiene.",
+        "Integrated Google Gemini 4 Hydrogen Interactions API with Zod-validated JSON schemas, natural-language policy editing, and Supabase PostgreSQL persistence.",
+      ],
+      techStack: [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Gemini 4 Hydrogen",
+        "Tailwind CSS",
+      ],
+      githubUrl: "https://github.com/suryanshasayth936-ux/VigilComp_AI",
+      liveDemoUrl: "https://vigil-comp-ai.vercel.app/",
+    },
+    {
       id: "oiml-r76-calibration",
       title: "OIML R-76 Weighing Scale Calibration System",
       subtitle: "Smart India Hackathon (SIH 2026)",

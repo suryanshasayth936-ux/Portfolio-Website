@@ -47,7 +47,7 @@ function ProjectActionLink({
   );
 }
 
-const PIN_OFFSETS = ["md:mt-0", "md:mt-5", "md:-mt-2"];
+const PIN_OFFSETS = ["md:mt-0", "md:mt-3", "md:mt-0", "md:mt-3"];
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
@@ -78,7 +78,7 @@ export function Projects() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
         {portfolioData.projects.map((project, index) => {
           const isCompleted = project.status === "Completed";
           return (
@@ -140,6 +140,17 @@ export function Projects() {
                 >
                   Unroll scroll →
                 </button>
+                {!isPlaceholderLink(project.liveDemoUrl) && (
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 font-mono text-[11px] font-bold text-moss underline underline-offset-2 hover:text-ink"
+                  >
+                    <span>Live App</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
           );
